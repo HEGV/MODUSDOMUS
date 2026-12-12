@@ -23,6 +23,7 @@
       scroll: 'Pomakni se prema dolje', kitchens: 'Otvori galeriju kuhinja',
       rooms: 'Otvori galeriju soba i ormara', living: 'Otvori galeriju dnevnih prostora',
       categories: 'Kategorije galerije', imageDialog: 'Povećani prikaz projekta', close: 'Zatvori',
+      prev: 'Prethodna fotografija', next: 'Sljedeća fotografija', call: 'Nazovite', copyEmail: 'Kopiraj e-mail', copied: 'Kopirano',
       subject: 'Upit za ponudu',
       homeTitle: 'Modus Domus | Dizajn i izrada namještaja', galleryTitle: 'Galerija | Modus Domus',
       homeDescription: 'Modus Domus – dizajn i izrada namještaja po mjeri u Hrvatskoj, Europskoj uniji i Švicarskoj.',
@@ -33,7 +34,7 @@
       navigation: 'Main navigation', menuOpen: 'Open menu', menuClose: 'Close menu',
       scroll: 'Scroll down', kitchens: 'Open kitchen gallery', rooms: 'Open bedroom and wardrobe gallery',
       living: 'Open living space gallery', categories: 'Gallery categories', imageDialog: 'Enlarged project image',
-      close: 'Close', subject: 'Request for a quote', homeTitle: 'Modus Domus | Custom furniture design and production',
+      close: 'Close', prev: 'Previous photo', next: 'Next photo', call: 'Call', copyEmail: 'Copy email', copied: 'Copied', subject: 'Request for a quote', homeTitle: 'Modus Domus | Custom furniture design and production',
       galleryTitle: 'Gallery | Modus Domus',
       homeDescription: 'Modus Domus – custom furniture design and production in Croatia, the European Union and Switzerland.',
       galleryDescription: 'Modus Domus project gallery – bedrooms and wardrobes, kitchens and modern living spaces.'
@@ -43,7 +44,7 @@
       navigation: 'Hauptnavigation', menuOpen: 'Menü öffnen', menuClose: 'Menü schliessen',
       scroll: 'Nach unten scrollen', kitchens: 'Küchengalerie öffnen', rooms: 'Galerie für Schlafzimmer und Schränke öffnen',
       living: 'Galerie für Wohnbereiche öffnen', categories: 'Galeriekategorien', imageDialog: 'Vergrössertes Projektbild',
-      close: 'Schliessen', subject: 'Anfrage für ein Angebot', homeTitle: 'Modus Domus | Planung und Fertigung von Möbeln nach Mass',
+      close: 'Schliessen', prev: 'Vorheriges Foto', next: 'Nächstes Foto', call: 'Anrufen', copyEmail: 'E-Mail kopieren', copied: 'Kopiert', subject: 'Anfrage für ein Angebot', homeTitle: 'Modus Domus | Planung und Fertigung von Möbeln nach Mass',
       galleryTitle: 'Galerie | Modus Domus',
       homeDescription: 'Modus Domus – Planung und Fertigung von Möbeln nach Mass in Kroatien, der Europäischen Union und der Schweiz.',
       galleryDescription: 'Projektgalerie von Modus Domus – Schlafzimmer und Schränke, Küchen und moderne Wohnbereiche.'
@@ -61,7 +62,6 @@
     'kuhinja-1.jpg': ['Moderna kuhinja', 'Modern kitchen', 'Moderne Küche'],
     'kuhinja-2.jpg': ['Kutna kuhinja', 'Corner kitchen', 'Eckküche'],
     'kuhinja-3.jpg': ['Kuhinja s poluotokom', 'Kitchen with peninsula', 'Küche mit Halbinsel'],
-    'kuhinja-4.jpg': ['Kompaktna kuhinja', 'Compact kitchen', 'Kompakte Küche'],
     'kuhinja-5.jpg': ['Linearna kuhinja po mjeri', 'Custom fitted kitchen run', 'Küchenzeile nach Mass'],
     'dnevni-1.jpg': ['Moderan TV zid', 'Modern TV wall', 'Moderne TV-Wand'],
     'dnevni-2.jpg': ['TV element po mjeri', 'Custom TV unit', 'TV-Möbel nach Mass'],

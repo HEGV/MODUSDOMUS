@@ -2,7 +2,7 @@
 <html lang="hr">
 <head>
   <meta charset="UTF-8" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#ffffff" />
   <meta name="description" content="Modus Domus – dizajn i izrada namještaja po mjeri u Hrvatskoj, Europskoj uniji i Švicarskoj." />
@@ -11,7 +11,7 @@
   <link rel="shortcut icon" href="/favicon.ico">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="preload" as="image" type="image/webp" href="assets/hero-interior-1600.webp" imagesrcset="assets/hero-interior-960.webp 960w, assets/hero-interior-1600.webp 1600w, assets/hero-interior-2000.webp 2000w" imagesizes="100vw" fetchpriority="high">
-  <link rel="stylesheet" href="style.css?v=20261128c" />
+  <link rel="stylesheet" href="style.css?v=20261212" />
   <link rel="canonical" href="https://modusdomus.hr/">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta property="og:type" content="website">
@@ -20,11 +20,21 @@
   <meta property="og:description" content="Modus Domus – dizajn i izrada namještaja po mjeri u Hrvatskoj, Europskoj uniji i Švicarskoj.">
   <meta property="og:url" content="https://modusdomus.hr/">
   <meta property="og:locale" content="hr_HR">
-  <meta property="og:image" content="https://modusdomus.hr/assets/og-modus-domus.jpg">
+  <meta property="og:image" content="https://modusdomus.hr/assets/og-modus-domus-v15.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="assets/fonts/fonts.css?v=20261128c">
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/playfair-display-700.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/manrope-400.woff2" crossorigin>
+  <style>/* Self-hosted fonts (SIL Open Font License), same as assets/fonts/fonts.css */
+@font-face{font-family:'Manrope';font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/manrope-400.woff2) format('woff2'),url(assets/fonts/manrope-400.woff) format('woff')}
+@font-face{font-family:'Manrope';font-style:normal;font-weight:500;font-display:swap;src:url(assets/fonts/manrope-500.woff2) format('woff2'),url(assets/fonts/manrope-500.woff) format('woff')}
+@font-face{font-family:'Manrope';font-style:normal;font-weight:600;font-display:swap;src:url(assets/fonts/manrope-600.woff2) format('woff2'),url(assets/fonts/manrope-600.woff) format('woff')}
+@font-face{font-family:'Manrope';font-style:normal;font-weight:700;font-display:swap;src:url(assets/fonts/manrope-700.woff2) format('woff2'),url(assets/fonts/manrope-700.woff) format('woff')}
+@font-face{font-family:'Manrope';font-style:normal;font-weight:800;font-display:swap;src:url(assets/fonts/manrope-800.woff2) format('woff2'),url(assets/fonts/manrope-800.woff) format('woff')}
+@font-face{font-family:'Playfair Display';font-style:normal;font-weight:600;font-display:swap;src:url(assets/fonts/playfair-display-600.woff2) format('woff2'),url(assets/fonts/playfair-display-600.woff) format('woff')}
+@font-face{font-family:'Playfair Display';font-style:normal;font-weight:700;font-display:swap;src:url(assets/fonts/playfair-display-700.woff2) format('woff2'),url(assets/fonts/playfair-display-700.woff) format('woff')}
+  </style>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -33,7 +43,7 @@
     "description": "Dizajn i izrada namještaja po mjeri: kuhinje, spavaće sobe, ugradbeni ormari, dnevni boravci i kompletni interijeri.",
     "url": "https://modusdomus.hr/",
     "logo": "https://modusdomus.hr/assets/logo-modus-domus.png",
-    "image": "https://modusdomus.hr/assets/og-modus-domus.jpg",
+    "image": "https://modusdomus.hr/assets/og-modus-domus-v15.jpg",
     "telephone": "+385915208349",
     "email": "krunoslav.hegedic@gmail.com",
     "areaServed": [{"@type": "Country", "name": "Hrvatska"}, {"@type": "Country", "name": "Švicarska"}, "Europska unija"],
@@ -59,9 +69,9 @@
     </nav>
 
     <div class="language-switcher" role="group" aria-label="Odabir jezika" data-ui-label="language">
-      <button type="button" class="lang active" data-lang="hr" aria-label="Hrvatski" aria-pressed="true">HR</button>
-      <button type="button" class="lang" data-lang="en" aria-label="English" aria-pressed="false">EN</button>
-      <button type="button" class="lang" data-lang="de" aria-label="Deutsch" aria-pressed="false">DE</button>
+      <button type="button" class="lang active" data-lang="hr" aria-label="HR Hrvatski" lang="hr" aria-pressed="true">HR</button>
+      <button type="button" class="lang" data-lang="en" aria-label="EN English" lang="en" aria-pressed="false">EN</button>
+      <button type="button" class="lang" data-lang="de" aria-label="DE Deutsch" lang="de" aria-pressed="false">DE</button>
     </div>
   </header>
 
@@ -84,7 +94,7 @@
           Projektiramo i izrađujemo kuhinje, spavaće sobe, ugradbene ormare i kompletna interijerska rješenja.
         </p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="mailto:krunoslav.hegedic@gmail.com?subject=Upit%20za%20ponudu" data-i18n="offerButton">Zatražite ponudu</a>
+          <a class="btn btn-primary" href="#contact" data-i18n="offerButton">Zatražite ponudu</a>
           <a class="btn btn-secondary js-whatsapp-launch" href="https://wa.me/385915208349" data-i18n="whatsappButton">WhatsApp</a>
         </div>
         <div class="coverage" data-i18n="coverage">Hrvatska • Europska unija • Švicarska</div>
@@ -93,7 +103,7 @@
       <a class="scroll-indicator" href="#about" aria-label="Pomakni se prema dolje" data-ui-label="scroll">↓</a>
     </section>
 
-    <!-- Blagdanska čestitka: vidljiva samo od 28. studenoga do 6. siječnja (ili s ?praznici=1 za pregled) -->
+    <!-- Blagdanska čestitka: vidljiva samo od 28. studenoga do 7. siječnja (ili s ?praznici=1 za pregled) -->
     <section id="praznici" class="holiday" data-holiday aria-labelledby="holiday-title" hidden>
       <div class="snow" aria-hidden="true"><span class="snow-near"></span></div>
       <div class="holiday-inner">
@@ -133,8 +143,8 @@
       <div class="service-grid">
         <article class="service-card image-kitchen">
           <picture class="card-media">
-            <source type="image/webp" srcset="assets/services/kuhinje-900.webp 900w, assets/services/kuhinje-1800.webp 1800w" sizes="(max-width: 700px) 100vw, 50vw">
-            <img src="assets/services/kuhinje-1200.jpg" alt="" width="1200" height="450" loading="lazy" decoding="async">
+            <source type="image/webp" srcset="assets/gallery/kuhinja-1.webp">
+            <img src="assets/gallery/kuhinja-1.jpg" alt="" width="528" height="378" loading="lazy" decoding="async">
           </picture>
           <div>
             <span>01</span>
@@ -145,8 +155,8 @@
 
         <article class="service-card image-bedroom">
           <picture class="card-media">
-            <source type="image/webp" srcset="assets/services/spavace-sobe-ormari-900.webp 900w, assets/services/spavace-sobe-ormari-1800.webp 1800w" sizes="(max-width: 700px) 100vw, 50vw">
-            <img src="assets/services/spavace-sobe-ormari-1200.jpg" alt="" width="1200" height="450" loading="lazy" decoding="async">
+            <source type="image/webp" srcset="assets/gallery/sobe-4.webp">
+            <img src="assets/gallery/sobe-4.jpg" alt="" width="1100" height="733" loading="lazy" decoding="async">
           </picture>
           <div>
             <span>02</span>
@@ -157,8 +167,8 @@
 
         <article class="service-card image-living">
           <picture class="card-media">
-            <source type="image/webp" srcset="assets/services/dnevni-boravci-900.webp 900w, assets/services/dnevni-boravci-1800.webp 1800w" sizes="(max-width: 700px) 100vw, 50vw">
-            <img src="assets/services/dnevni-boravci-1200.jpg" alt="" width="1200" height="450" loading="lazy" decoding="async">
+            <source type="image/webp" srcset="assets/gallery/dnevni-1.webp">
+            <img src="assets/gallery/dnevni-1.jpg" alt="" width="515" height="388" loading="lazy" decoding="async">
           </picture>
           <div>
             <span>03</span>
@@ -169,8 +179,8 @@
 
         <article class="service-card image-interior">
           <picture class="card-media">
-            <source type="image/webp" srcset="assets/services/kompletni-interijeri-900.webp 900w, assets/services/kompletni-interijeri-1800.webp 1800w" sizes="(max-width: 700px) 100vw, 50vw">
-            <img src="assets/services/kompletni-interijeri-1200.jpg" alt="" width="1200" height="450" loading="lazy" decoding="async">
+            <source type="image/webp" srcset="assets/gallery/kuhinja-3.webp">
+            <img src="assets/gallery/kuhinja-3.jpg" alt="" width="627" height="489" loading="lazy" decoding="async">
           </picture>
           <div>
             <span>04</span>
@@ -191,19 +201,19 @@
       <div class="gallery-preview">
         <a class="preview-card preview-large" href="galerija.html#kuhinje" aria-label="Otvori galeriju kuhinja" data-ui-label="kitchens">
           <figure>
-            <picture><source srcset="assets/gallery/kuhinja-3.webp" type="image/webp"><img src="assets/gallery/kuhinja-3.jpg" alt="Kuhinja po mjeri" loading="lazy" width="627" height="489" decoding="async"></picture>
+            <picture><source srcset="assets/gallery/kuhinja-2.webp" type="image/webp"><img src="assets/gallery/kuhinja-2.jpg" alt="Kuhinja po mjeri" loading="lazy" width="498" height="615" decoding="async"></picture>
             <figcaption data-i18n="galleryKitchens">Kuhinje po mjeri</figcaption>
           </figure>
         </a>
         <a class="preview-card" href="galerija.html#sobe" aria-label="Otvori galeriju soba i ormara" data-ui-label="rooms">
           <figure>
-            <picture><source srcset="assets/gallery/sobe-4.webp" type="image/webp"><img src="assets/gallery/sobe-4.jpg" alt="Sobe i ormari po mjeri" loading="lazy" width="1100" height="733" decoding="async"></picture>
+            <picture><source srcset="assets/gallery/sobe-2.webp" type="image/webp"><img src="assets/gallery/sobe-2.jpg" alt="Sobe i ormari po mjeri" loading="lazy" width="515" height="388" decoding="async"></picture>
             <figcaption data-i18n="galleryRooms">Sobe i ormari po mjeri</figcaption>
           </figure>
         </a>
         <a class="preview-card" href="galerija.html#dnevni" aria-label="Otvori galeriju dnevnih prostora" data-ui-label="living">
           <figure>
-            <picture><source srcset="assets/gallery/dnevni-1.webp" type="image/webp"><img src="assets/gallery/dnevni-1.jpg" alt="Moderan dnevni prostor" loading="lazy" width="515" height="388" decoding="async"></picture>
+            <picture><source srcset="assets/gallery/dnevni-2.webp" type="image/webp"><img src="assets/gallery/dnevni-2.jpg" alt="Moderan dnevni prostor" loading="lazy" width="387" height="516" decoding="async"></picture>
             <figcaption data-i18n="galleryLiving">Moderan dnevni prostor</figcaption>
           </figure>
         </a>
@@ -236,10 +246,14 @@
           <strong>+385 91 520 83 49</strong>
         </a>
 
-        <a class="contact-item" href="mailto:krunoslav.hegedic@gmail.com">
-          <span data-i18n="emailLabel">E-mail</span>
-          <strong>krunoslav.hegedic<wbr>@gmail.com</strong>
-        </a>
+        <div class="contact-item contact-email-row">
+          <a class="contact-email-link" href="mailto:krunoslav.hegedic@gmail.com?subject=Upit%20za%20ponudu">
+            <span data-i18n="emailLabel">E-mail</span>
+            <strong>krunoslav.hegedic<wbr>@gmail.com</strong>
+          </a>
+          <button type="button" class="copy-email" data-copy="krunoslav.hegedic@gmail.com" data-ui="copyEmail">Kopiraj e-mail</button>
+          <span class="visually-hidden" role="status" data-copy-status></span>
+        </div>
 
         <a class="contact-cta js-whatsapp-launch" href="https://wa.me/385915208349" data-i18n="openWhatsapp">Otvori WhatsApp razgovor →</a>
       </div>
@@ -259,7 +273,12 @@
     </svg>
   </a>
 
-  <script src="site-common.js?v=20261128c"></script>
-  <script src="script.js?v=20261128c"></script>
+  <nav class="mobile-contact is-hidden" data-mobile-contact aria-label="Kontakt">
+    <a class="mobile-contact-call" href="tel:+385915208349"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2Z"/></svg><span data-ui="call">Nazovite</span></a>
+    <a class="mobile-contact-whatsapp js-whatsapp-launch" href="https://wa.me/385915208349"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path fill="currentColor" d="M16.04 3.2A12.62 12.62 0 0 0 5.2 22.3L3.5 28.8l6.66-1.75A12.62 12.62 0 1 0 16.04 3.2Zm0 22.94c-1.99 0-3.93-.54-5.62-1.57l-.4-.24-3.95 1.04 1.05-3.85-.26-.4a10.31 10.31 0 1 1 9.18 5.02Zm3.07-8.93c-.26-.13-1.53-.75-1.77-.84-.24-.09-.41-.13-.59.13-.17.26-.67.84-.82 1.01-.15.17-.3.2-.56.07-.26-.13-1.08-.4-2.06-1.27-.76-.68-1.28-1.52-1.43-1.78-.15-.26-.02-.4.11-.53.12-.12.26-.3.39-.45.13-.15.17-.26.26-.43.09-.17.04-.32-.02-.45-.07-.13-.59-1.42-.8-1.94-.21-.51-.43-.44-.59-.45h-.5c-.17 0-.45.07-.69.32-.24.26-.91.89-.91 2.17s.93 2.52 1.06 2.69c.13.17 1.83 2.79 4.43 3.91.62.27 1.1.43 1.48.55.62.2 1.18.17 1.62.1.49-.07 1.53-.62 1.75-1.22.22-.6.22-1.11.15-1.22-.06-.11-.24-.17-.5-.3Z"/></svg><span>WhatsApp</span></a>
+  </nav>
+
+  <script src="site-common.js?v=20261212"></script>
+  <script src="script.js?v=20261212"></script>
 </body>
 </html>

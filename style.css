@@ -434,3 +434,50 @@ main:focus,section:focus{outline:none}
 .holiday-greeting:hover,.holiday-greeting:focus-visible{color:#d9b866}
 .holiday-greeting-tree{flex:0 0 auto}
 @media(max-width:420px){.holiday-greeting{gap:10px;font-size:1.2rem}.holiday-greeting-tree{width:26px;height:30px}}
+
+/* Version 15 (12.12.2026): service cards use real project photos */
+.image-kitchen .card-media img{object-position:center 62%}
+.image-bedroom .card-media img{object-position:center 55%}
+.image-living .card-media img{object-position:center 40%}
+.image-interior .card-media img{object-position:center 58%}
+
+/* Version 15: e-mail copy button */
+.visually-hidden{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.contact-card .contact-email-row{display:flex;align-items:center;gap:12px}
+.contact-card .contact-email-row:hover,.contact-card .contact-email-row:focus-within{background:#f7f2e7;box-shadow:inset 3px 0 0 var(--gold)}
+.contact-email-link{flex:1;min-width:0;display:block;color:inherit;text-decoration:none}
+.contact-email-link:focus-visible{outline:3px solid var(--navy);outline-offset:3px}
+.copy-email{flex:0 0 auto;min-height:44px;padding:8px 14px;border:1px solid #c9ced6;border-radius:4px;background:white;color:var(--navy);font:inherit;font-size:.82rem;font-weight:800;cursor:pointer;transition:background-color .2s ease,border-color .2s ease}
+.copy-email:hover{border-color:var(--gold);background:#fffaf0}
+.copy-email.is-copied{border-color:#2f8f4e;color:#1f6b38;background:#eef8f1}
+@media(max-width:420px){
+  .contact-card .contact-email-row{flex-wrap:wrap}
+  .copy-email{width:100%}
+}
+
+/* Version 15: contact bar on phones (replaces the round WhatsApp button there) */
+.mobile-contact{display:none}
+@media(max-width:700px){
+  .floating-whatsapp{display:none}
+  .mobile-contact{position:fixed;left:0;right:0;bottom:0;z-index:999;display:grid;grid-template-columns:1fr 1fr;gap:10px;
+    padding:10px max(12px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));
+    background:rgba(255,255,255,.96);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+    box-shadow:0 -8px 24px rgba(7,26,51,.12);transition:transform .25s ease,opacity .25s ease}
+  .mobile-contact.is-hidden{transform:translateY(110%);opacity:0;pointer-events:none}
+  .mobile-contact a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;border-radius:6px;font-weight:800;font-size:1rem}
+  .mobile-contact svg{width:22px;height:22px;flex:0 0 auto}
+  .mobile-contact-call{background:var(--navy);color:white}
+  .mobile-contact-whatsapp{background:#25d366;color:#06301a}
+  footer{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
+}
+@media(max-width:700px) and (prefers-reduced-motion:reduce){
+  .mobile-contact.is-hidden{transform:none}
+}
+
+/* Version 15: subtle fade-in while scrolling (only with JavaScript and without "reduce motion") */
+.js-reveal .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.js-reveal .reveal.is-visible{opacity:1;transform:none}
+.js-reveal .service-grid>.reveal:nth-child(2),.js-reveal .process-grid>.reveal:nth-child(2){transition-delay:.08s}
+.js-reveal .service-grid>.reveal:nth-child(3),.js-reveal .process-grid>.reveal:nth-child(3){transition-delay:.16s}
+.js-reveal .service-grid>.reveal:nth-child(4),.js-reveal .process-grid>.reveal:nth-child(4){transition-delay:.24s}
+@media(prefers-reduced-motion:reduce){.js-reveal .reveal{opacity:1;transform:none}}

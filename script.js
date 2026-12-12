@@ -92,13 +92,13 @@ const translations = {
 };
 
 
-// Holiday greeting: shown automatically from 28 November to 6 January (visitor's local date).
+// Holiday greeting: shown automatically from 28 November to 7 January inclusive (visitor's local date), gone from 8 January.
 // Preview at any time with ?praznici=1, hide with ?praznici=0.
 (function holidaySeason() {
   const param = new URLSearchParams(window.location.search).get('praznici');
   const now = new Date();
   const month = now.getMonth(), day = now.getDate();
-  const inSeason = (month === 10 && day >= 28) || month === 11 || (month === 0 && day <= 6);
+  const inSeason = (month === 10 && day >= 28) || month === 11 || (month === 0 && day <= 7);
   if (param === '1' || (param !== '0' && inSeason)) {
     document.documentElement.classList.add('is-holiday');
     document.querySelectorAll('[data-holiday]').forEach(element => { element.hidden = false; });
@@ -166,15 +166,85 @@ document.querySelectorAll('.process-grid > div').forEach(card => {
   }, { passive: true });
 });
 
-// Floating WhatsApp button: hidden while the hero (with its own WhatsApp button) is on screen,
-// so it never covers the hero text on small phones. Without IntersectionObserver it simply stays visible.
-const floatingWhatsapp = document.querySelector('[data-floating-whatsapp]');
+// Floating WhatsApp button (desktop) and contact bar (phones): hidden while the hero
+// (with its own buttons) is on screen, so they never cover the hero text.
+// Without IntersectionObserver they simply stay visible.
+const stickyContacts = document.querySelectorAll('[data-floating-whatsapp], [data-mobile-contact]');
 const hero = document.getElementById('home');
-if (floatingWhatsapp && hero && 'IntersectionObserver' in window) {
+if (stickyContacts.length && hero && 'IntersectionObserver' in window) {
   new IntersectionObserver(([entry]) => {
     const hidden = entry.isIntersecting && entry.intersectionRatio >= 0.35;
-    floatingWhatsapp.classList.toggle('is-hidden', hidden);
-    floatingWhatsapp.setAttribute('aria-hidden', String(hidden));
-    floatingWhatsapp.tabIndex = hidden ? -1 : 0;
+    stickyContacts.forEach(element => {
+      element.classList.toggle('is-hidden', hidden);
+      element.toggleAttribute('inert', hidden);
+    });
   }, { threshold: 0.35 }).observe(hero);
+}
+
+// Copy the e-mail address (useful on computers without a configured mail program).
+document.querySelectorAll('[data-copy]').forEach(button => {
+  const status = button.parentElement.querySelector('[data-copy-status]');
+  let resetTimer;
+  function done() {
+    const ui = MD.ui[document.documentElement.lang] || MD.ui.hr;
+    button.textContent = ui.copied;
+    button.classList.add('is-copied');
+    if (status) status.textContent = ui.copied;
+    clearTimeout(resetTimer);
+    resetTimer = setTimeout(() => {
+      const current = MD.ui[document.documentElement.lang] || MD.ui.hr;
+      button.textContent = current.copyEmail;
+      button.classList.remove('is-copied');
+      if (status) status.textContent = '';
+    }, 2200);
+  }
+  function fallback(text) {
+    const field = document.createElement('textarea');
+    field.value = text;
+    field.setAttribute('readonly', '');
+    field.style.position = 'fixed';
+    field.style.opacity = '0';
+    document.body.appendChild(field);
+    field.select();
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch (_) { ok = false; }
+    field.remove();
+    if (ok) done();
+  }
+  button.addEventListener('click', () => {
+    const text = button.dataset.copy;
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(done, () => fallback(text));
+    } else {
+      fallback(text);
+    }
+  });
+});
+
+// Subtle fade-in of sections while scrolling. Skipped for "reduce motion" and old browsers,
+// in which case everything is simply visible. After the fade the helper classes are removed
+// again, so hover and tap effects keep their own timing.
+if ('IntersectionObserver' in window && !MD.reducedMotion()) {
+  const revealTargets = document.querySelectorAll('.about > div, .section-heading, .service-card, .gallery-teaser-copy, .gallery-preview, .process-grid > div, .contact-copy, .contact-card');
+  document.documentElement.classList.add('js-reveal');
+  const revealObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      const element = entry.target;
+      revealObserver.unobserve(element);
+      element.classList.add('is-visible');
+      const cleanup = () => element.classList.remove('reveal', 'is-visible');
+      const onEnd = event => {
+        if (event.target !== element) return;
+        element.removeEventListener('transitionend', onEnd);
+        cleanup();
+      };
+      element.addEventListener('transitionend', onEnd);
+      setTimeout(cleanup, 1500);
+    });
+  }, { rootMargin: '0px 0px -6% 0px', threshold: 0.1 });
+  revealTargets.forEach(element => {
+    element.classList.add('reveal');
+    revealObserver.observe(element);
+  });
 }

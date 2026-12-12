@@ -85,7 +85,7 @@ html{scroll-padding-top:calc(var(--header-height,92px) + 16px)}
 body{overflow-wrap:break-word}
 .gallery-header{-webkit-backdrop-filter:blur(14px)}
 .gallery-lang{min-width:44px;min-height:44px}
-.gallery-photo img{height:auto;aspect-ratio:auto}
+.gallery-photo img{height:auto}
 .gallery-photo:focus-visible{outline:3px solid var(--gold-text);outline-offset:4px}
 .gallery-lightbox{
   position:fixed;inset:0;margin:0;border:0;width:100%;height:100%;max-width:none;max-height:none;
@@ -120,3 +120,25 @@ main:focus{outline:none}
 /* Device optimisation, 2026-11-22 */
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .gallery-photo picture{display:block}
+
+/* Version 15 (12.12.2026): previous/next and swipe in the enlarged view */
+.gallery-lightbox{touch-action:pan-y pinch-zoom}
+.gallery-lightbox img{transition:opacity .2s ease}
+.gallery-lightbox img.is-loading{opacity:.35}
+.gallery-lightbox-nav{position:absolute;top:50%;z-index:2;width:52px;height:52px;margin-top:-26px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.6);border-radius:50%;background:rgba(7,26,51,.8);color:white;cursor:pointer}
+.gallery-lightbox-nav[hidden]{display:none}
+.gallery-lightbox-nav svg{width:26px;height:26px}
+.gallery-lightbox-nav:hover{background:#0d2847}
+.gallery-lightbox-nav:focus-visible{outline:3px solid white;outline-offset:3px}
+.gallery-lightbox-prev{left:max(16px,env(safe-area-inset-left))}
+.gallery-lightbox-next{right:max(16px,env(safe-area-inset-right))}
+.gallery-lightbox-count{position:absolute;left:0;right:0;bottom:max(18px,env(safe-area-inset-bottom));margin:0;text-align:center;font-size:.9rem;font-weight:700;letter-spacing:.08em;color:rgba(255,255,255,.8)}
+@media(min-width:761px){
+  .gallery-lightbox{padding-left:max(84px,env(safe-area-inset-left));padding-right:max(84px,env(safe-area-inset-right))}
+}
+@media(max-width:760px){
+  .gallery-lightbox{padding-bottom:max(84px,env(safe-area-inset-bottom))}
+  .gallery-lightbox img{max-height:calc(100vh - 170px);max-height:calc(100dvh - 170px - env(safe-area-inset-top) - env(safe-area-inset-bottom))}
+  .gallery-lightbox-nav{top:auto;margin-top:0;bottom:max(14px,env(safe-area-inset-bottom));width:48px;height:48px}
+  .gallery-lightbox-count{bottom:max(28px,env(safe-area-inset-bottom))}
+}

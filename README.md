@@ -48,7 +48,16 @@ Naslovne fotografije u dijelu Naše usluge zamijenjene su novim slikama. Fotogra
 - Usluge: `assets/services/<naziv>-900.webp`, `-1800.webp`, rezerva `-1200.jpg`
 - Galerija: uz svaki `.jpg` postoji `.webp` istog naziva. Kod dodavanja nove fotografije spremite obje verzije.
 
-## Blagdanska čestitka (grana `weihnachten`, još nije objavljeno)
-- Odjeljak „Sretni blagdani” ispod naslovnog dijela, snijeg u naslovnom dijelu i gumb „Sretni blagdani”.
-- Prikazuje se automatski od 28. studenoga do 6. siječnja (prema datumu posjetitelja). Pregled u bilo kojem trenutku: `?praznici=1`, skrivanje: `?praznici=0`.
+## Blagdanska čestitka
+- Odjeljak „Sretni blagdani” ispod naslovnog dijela i snijeg u naslovnom dijelu.
+- Prikazuje se automatski od 28. studenoga do uključivo 7. siječnja (prema datumu posjetitelja). Od 8. siječnja automatski nestaje. Pregled u bilo kojem trenutku: `?praznici=1`, skrivanje: `?praznici=0`.
 - Tekstovi na hrvatskom, engleskom i njemačkom u `script.js` (ključevi `holiday…`).
+
+## Verzija 15 (12.12.2026)
+- Fotografije usluga sada su stvarne fotografije iz galerije (`assets/gallery`). Slike izrađene umjetnom inteligencijom iz mape `assets/services` su uklonjene.
+- Uklonjena fotografija `kuhinja-4.jpg` (sadržavala je tuđi vodeni žig „DRVO trgovina”). Nova slika za dijeljenje poveznice: `assets/og-modus-domus-v15.jpg`.
+- Galerija: u povećanom prikazu gumbi za prethodnu i sljedeću fotografiju, tipke sa strelicama i povlačenje prstom na mobitelu.
+- Gumb „Zatražite ponudu” vodi na kontakt. Uz e-mail adresu je gumb „Kopiraj e-mail”.
+- Na mobitelu je na dnu traka s gumbima „Nazovite” i „WhatsApp” (umjesto okruglog WhatsApp gumba).
+- Fontovi u formatu WOFF2 (otprilike upola manji). Kod dodavanja novih fontova spremite i `.woff2` verziju.
+- Diskretno pojavljivanje sadržaja pri pomicanju stranice (isključeno ako je na uređaju uključeno smanjenje animacija).
